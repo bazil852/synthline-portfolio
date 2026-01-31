@@ -7,6 +7,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://bazil852.github.io',
+  base: '/synthline-portfolio',
   vite: {
     plugins: [tailwindcss()]
   },
