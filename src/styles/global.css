@@ -12,6 +12,7 @@
   --color-muted: #94A3B8;
   --color-accent: #2563EB;
   --color-cyan: #22D3EE;
+  --color-ink-soft: #475569;
 }
 
 html { scroll-behavior: smooth; }
@@ -51,14 +52,23 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   50% { opacity: 0; }
 }
 
-/* Slideshow snap scrolling - mandatory so you can't skip slides */
-html {
-  scroll-snap-type: y mandatory;
+/* Demo buttons */
+.demo-btn {
+  display: inline-flex; align-items: center;
+  padding: 0.55rem 1rem; border-radius: 9999px;
+  font-size: 0.85rem; font-weight: 600;
+  background: var(--color-deep); color: var(--color-dark-text);
+  transition: background 0.2s;
 }
+.demo-btn:hover { background: var(--color-deep-hover); }
+.demo-btn-quiet { background: transparent; color: var(--color-light-text); border: 1px solid #CBD5E1; }
+.demo-btn-quiet:hover { background: #F1F5F9; }
 
-.slide {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 /* Floating button pulse */
