@@ -32,31 +32,29 @@ const offerings = [
 const projects = [
   {
     name: 'Boosend',
+    tag: 'Our product · live',
     link: 'https://boosend.ai',
     label: 'boosend.ai',
     screenshot: '/screenshots/boosend.jpg',
-    description: 'Built a SaaS platform for automating Twitter/X DM outreach: smart scheduling, campaign management and analytics. Boosend has since shifted its focus to Instagram.',
+    description: 'Social media sales automation. It answers Instagram comments, story replies and DMs, qualifies the lead, replies with AI voice notes and books the call into a calendar.',
   },
   {
-    name: 'Culture Navigator',
-    link: 'https://authentigrate.ai',
-    label: 'authentigrate.ai',
-    screenshot: '/screenshots/authentigrate.jpg',
-    description: 'An AI-assisted platform that helps organisations measure and improve their cultural integration practices, with certification pathways and real-time dashboards.',
+    name: 'Bureau',
+    tag: 'Private AI',
+    screenshot: '/screenshots/bureau.jpg',
+    description: 'A private AI workspace for a company’s staff. It researches with citations, checks quoted sentences and figures against their sources, and turns the result into Word, PDF, slides or spreadsheets. Chats and files are stored on the machine, and the same workflow also runs on a local model.',
   },
   {
-    name: 'Frank',
-    link: 'https://www.meetfrank.co.za',
-    label: 'meetfrank.co.za',
-    screenshot: '/screenshots/frank.jpg',
-    description: 'A matching engine that compares a small business’s profile with lenders, investors and grant programmes, so owners see where they qualify before applying.',
+    name: 'Jig',
+    tag: 'Workflow automation',
+    screenshot: '/screenshots/jig.jpg',
+    description: 'Engineers name the standard parts and how they fit. Jig builds the exact geometry, places every part, checks fits, thread engagement and interference, and writes a fully constrained, parametric assembly into Fusion 360 or STEP. On this linear stage it caught a carriage mounted upside down. 197 automated tests.',
   },
   {
-    name: 'Mentor Program',
-    link: 'https://community.thementorprogram.xyz',
-    label: 'community.thementorprogram.xyz',
-    screenshot: '/screenshots/community.jpg',
-    description: 'A real-time community platform with webinar tools, mentor matching and structured learning paths for mentees and experienced professionals.',
+    name: 'Anvil',
+    tag: 'AI product engineering',
+    screenshot: '/screenshots/anvil.jpg',
+    description: 'A native macOS workspace for AI coding agents. Claude Code, Codex and others run in real terminals side by side, with each session’s results, approvals and context use in one window. Rust end to end on GPUI: no Electron, no accounts, works offline.',
   },
 ];
 
@@ -262,17 +260,22 @@ const chipLabel = { none: 'Decision', ready: 'Ready to approve', review: 'Needs 
             <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
               <img src={p.screenshot} alt={`${p.name} interface`} class="w-full aspect-[16/10] object-cover object-top border-b border-slate-200" loading="lazy" />
               <div class="p-6 flex flex-col flex-1">
-                <h3 class="text-xl font-semibold text-light-text">{p.name}</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-accent">{p.tag}</p>
+                <h3 class="mt-1 text-xl font-semibold text-light-text">{p.name}</h3>
                 <p class="mt-2 text-ink-soft leading-relaxed">{p.description}</p>
-                <a href={p.link} target="_blank" rel="noopener" class="mt-auto pt-4 inline-flex items-center gap-1.5 text-accent font-semibold text-sm hover:underline break-all">
-                  {p.label}
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </a>
+                {p.link ? (
+                  <a href={p.link} target="_blank" rel="noopener" class="mt-auto pt-4 inline-flex items-center gap-1.5 text-accent font-semibold text-sm hover:underline break-all">
+                    {p.label}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                ) : (
+                  <p class="mt-auto pt-4 text-sm text-slate-500">Private tool · demo data shown</p>
+                )}
               </div>
             </article>
           ))}
         </div>
-        <p class="mt-6 text-xs text-slate-500">Links go to the live products, which their owners now run and may have changed since our work.</p>
+        <p class="mt-6 text-xs text-slate-500">Bureau, Jig and Anvil are private tools. Their screenshots use made-up projects and data.</p>
       </div>
     </section>
 
